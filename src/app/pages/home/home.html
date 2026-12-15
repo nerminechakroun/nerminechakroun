@@ -1,8 +1,73 @@
+
 <section class="services-section">
 
+  <!-- Search Form -->
+  <form>
+    <input
+      type="text"
+      name="title"
+      class="form-control"
+      placeholder="Search by title"
+      [(ngModel)]="SearchTitle"
+    >
+  </form>
+
+  <h1>{{ SearchTitle }}</h1>
+
   <div class="section-header">
+    <h1>{{ title }}</h1>
+
+    <table class="table">
+
+      <tr>
+        <th>id</th>
+        <th>title</th>
+        <th>date</th>
+        <th>address</th>
+        <th>Available places</th>
+        <th>Participate</th>
+      </tr>
+
+      <!-- Boucle For -->
+      @for (conefrence of listConferences; track conefrence.id) {
+
+        @if (SearchTitle == '' || conefrence.title.toLowerCase().includes(SearchTitle.toLowerCase())) {
+
+          <tr>
+            <td>{{ conefrence.id }}</td>
+
+            <td>{{ conefrence.title | uppercase }}</td>
+
+            <td>{{ conefrence.date }}</td>
+
+            <td>{{ conefrence.address }}</td>
+
+            <td>
+              {{ conefrence.nbr_Max - conefrence.nbr_Participation }}
+            </td>
+
+            <td>
+              <!-- Property Binding + Event Binding -->
+              <button
+                class="btn btn-sm btn-success"
+                [hidden]="conefrence.nbr_Max - conefrence.nbr_Participation <= 0"
+                (click)="participate(conefrence)">
+
+                Participate
+
+              </button>
+            </td>
+          </tr>
+
+        }
+
+      }
+
+    </table>
+
     <h1>Nos domaines d'expertise</h1>
     <p>Découvrez nos solutions digitales innovantes.</p>
+
   </div>
 
   <div class="cards-container">
