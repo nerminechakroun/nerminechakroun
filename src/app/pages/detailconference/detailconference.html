@@ -1,0 +1,22 @@
+
+<div class="container mt-4" *ngIf="conference">
+
+  <h2>{{ conference.title }}</h2>
+
+  <img
+    [src]="conference.picture"
+    [alt]="conference.title"
+    width="300"
+  >
+
+  <p><strong>Description :</strong> {{ conference.description }}</p>
+
+  <p><strong>Date :</strong> {{ conference.date }}</p>
+
+  <p><strong>Adresse :</strong> {{ conference.address }}</p>
+
+  <p><strong>Nombre maximum :</strong> {{ conference.nbr_Max }}</p>
+
+  <p><strong>Participants :</strong> {{ conference.nbr_Participation }}</p>
+
+</div>

@@ -17,6 +17,7 @@
   <div class="section-header">
     <h1>{{ title }}</h1>
 
+
     <table class="table">
 
       <tr>
@@ -26,9 +27,9 @@
         <th>address</th>
         <th>Available places</th>
         <th>Participate</th>
+        <th>Details</th>
       </tr>
 
-      <!-- Boucle For -->
       @for (conefrence of listConferences; track conefrence.id) {
 
         @if (SearchTitle == '' || conefrence.title.toLowerCase().includes(SearchTitle.toLowerCase())) {
@@ -47,15 +48,20 @@
             </td>
 
             <td>
-              <!-- Property Binding + Event Binding -->
               <button
                 class="btn btn-sm btn-success"
                 [hidden]="conefrence.nbr_Max - conefrence.nbr_Participation <= 0"
                 (click)="participate(conefrence)">
-
                 Participate
-
               </button>
+            </td>
+
+            <td>
+              <a
+                class="btn btn-sm btn-primary"
+                [routerLink]="['/conference', conefrence.id]">
+                Voir détails
+              </a>
             </td>
           </tr>
 
@@ -64,6 +70,7 @@
       }
 
     </table>
+
 
     <h1>Nos domaines d'expertise</h1>
     <p>Découvrez nos solutions digitales innovantes.</p>
